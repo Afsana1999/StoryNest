@@ -4,9 +4,12 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Features — StoryNest</title>
+    <title>Features — StoryNestly </title>
     <link rel="stylesheet" href="./dist/output.css" />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
         html {
             scroll-behavior: smooth
@@ -14,25 +17,46 @@
     </style>
 </head>
 
-<body class="font-[Nunito,sans-serif] text-slate-800">
+<body class="font-[Nunito,sans-serif] text-slate-800 ">
     <!-- NAVBAR -->
-    <header class="sticky top-0 z-40 backdrop-blur border-b px-8 py-4 border-slate-200">
-        <div class="max-w-7xl mx-auto flex items-center gap-6 sm:px-6 h-16">
+    <header class="sticky top-0 z-40 bg-white border-b px-4 sm:px-8 py-4 border-slate-200">
+        <div class="max-w-7xl mx-auto flex items-center justify-between h-16">
             <a href="#" class="flex items-center gap-3">
-                <img src="./src/image/Logo (1).png" class="w-[64px] h-[64px] rounded-full object-cover"
-                    alt="StoryNest logo" />
+                <img src="./src/image/Logo (1).png"
+                    class="w-[48px] h-[48px] sm:w-[64px] sm:h-[64px] rounded-full object-cover"
+                    alt="StoryNestly logo" />
             </a>
-            <nav class="flex ml-auto items-center gap-8 text-[16px]">
+            <nav class="hidden md:flex items-center gap-8 text-[16px]">
                 <a class="text-[#6D6D6D] font-medium" href="./index.html">About app</a>
                 <a class="text-[#6D6D6D] hover:text-black" href="./features.html">Features</a>
                 <a class="text-[#6D6D6D] hover:text-black" href="./contact.html">Contact us</a>
             </nav>
             <a href="#download"
-                class="ml-6 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
+                class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
+                Download
+            </a>
+            <button id="menu-btn" class="md:hidden text-2xl text-[#01B93B]">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col gap-4 mt-4 px-4 pb-4">
+            <a class="text-[#6D6D6D] font-medium" href="./index.html">About app</a>
+            <a class="text-[#6D6D6D] hover:text-black" href="./features.html">Features</a>
+            <a class="text-[#6D6D6D] hover:text-black" href="./contact.html">Contact us</a>
+            <a href="#download"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
                 Download
             </a>
         </div>
     </header>
+    <script>
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+    </script>
 
     <!-- HERO -->
     <section class="relative overflow-hidden">
@@ -120,7 +144,7 @@
         </div>
     </section>
 
-    <!-- COMPARISON -->
+    <!-- COMPARISON
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <h2 class="text-3xl font-extrabold">Compare plans</h2>
@@ -164,7 +188,7 @@
                     class="px-5 py-3 rounded-full border border-slate-300 hover:bg-slate-50">See details</a>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <!-- FAQ -->
     <section class="py-6">
@@ -173,7 +197,7 @@
             <div class="mt-4 grid sm:grid-cols-2 gap-4">
                 <details class="group bg-white rounded-2xl shadow p-5">
                     <summary class="cursor-pointer font-medium flex items-center justify-between">
-                        Does StoryNest work offline?
+                        Does StoryNestly ly work offline?
                         <span class="text-[#01B93B] group-open:rotate-180 transition">⌄</span>
                     </summary>
                     <p class="mt-3 text-[#6D6D6D]">Bəli, Pro planında hekayələri oflayn oxuya bilərsiniz.</p>
@@ -191,9 +215,9 @@
     </section>
 
     <!-- CTA -->
-    <section class="py-16">
+    <section class="">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
-            <h3 class="text-3xl font-extrabold">Ready to try StoryNest?</h3>
+            <h3 class="text-3xl font-extrabold">Ready to try StoryNestly ?</h3>
             <p class="mt-2 text-[#6D6D6D]">Download and start your child’s magical learning journey.</p>
             <a href="index.html#download"
                 class="mt-6 inline-flex px-6 py-3 rounded-full bg-[#01B93B] text-white hover:bg-[#019C32]">
@@ -202,11 +226,38 @@
         </div>
     </section>
 
-    <!-- Mini footer -->
-    <footer class="bg-slate-900 text-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-sm flex items-center justify-between">
-            <a href="index.html" class="text-[#6D6D6D] hover:text-white">← Back to StoryNest</a>
-            <span class="text-[#6D6D6D]">© 2025 StoryNest</span>
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 pt-16 mt-10 text-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-5 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <img src="./src/image/Logo (1).png" class="w-[80px] h-[80px] object-cover" alt="logo" />
+                    <p class="text-[16px] text-[#6D6D6D] leading-relaxed max-w-md">
+                        Magical AI-powered fairy tales and learning adventures that inspire
+                        young minds and support parents in their journey.
+                    </p>
+                </div>
+            </div>
+            <nav
+                class="mt-8 grid grid-cols-2 gap-4 justify-items-center text-white text-[18px] md:flex md:flex-wrap md:justify-center md:gap-6">
+                <a class="hover:text-[#01B93B]" href="#about">About us</a>
+                <a class="hover:text-[#01B93B]" href="#contact">Contact us</a>
+                <a class="hover:text-[#01B93B]" href="#">Privacy Policy</a>
+                <a class="hover:text-[#01B93B]" href="#">Terms & Conditions</a>
+            </nav>
+            <div class="mt-6 flex justify-center gap-4">
+                <a class="w-[44px] h-[44px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+                    href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a class="w-[44px] h-[44px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+                    href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                <a class="w-[44px] h-[44px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+                    href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+            <div
+                class="mt-8 flex flex-col sm:flex-row gap-3 items-center justify-between text-[15px] text-[#6D6D6D] border-t border-slate-700 pt-2">
+                <span>loremipsum@gmail.com</span>
+                <span>© 2025 StoryNestly. All rights reserved.</span>
+            </div>
         </div>
     </footer>
 </body>

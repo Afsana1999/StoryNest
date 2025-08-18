@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Creating a Healthy StoryTime Routine — StoryNest</title>
+    <title>StoryNestly </title>
     <link rel="stylesheet" href="./dist/output.css" />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
@@ -32,23 +32,61 @@
 
 <body class="font-[Nunito,sans-serif] text-slate-800">
     <!-- NAVBAR -->
-    <header class="sticky top-0 z-40 backdrop-blur border-b px-8 py-4 border-slate-200">
-        <div class="max-w-7xl mx-auto flex items-center gap-6 sm:px-6 h-16">
+    <header class="sticky top-0 z-40 bg-white border-b px-4 sm:px-8 py-4 border-slate-200">
+        <div class="max-w-7xl mx-auto flex items-center justify-between h-16">
             <a href="#" class="flex items-center gap-3">
-                <img src="./src/image/Logo (1).png" class="w-[64px] h-[64px] rounded-full object-cover"
-                    alt="StoryNest logo" />
+                <img src="./src/image/Logo (1).png"
+                    class="w-[48px] h-[48px] sm:w-[64px] sm:h-[64px] rounded-full object-cover"
+                    alt="StoryNestly logo" />
             </a>
-            <nav class="flex ml-auto items-center gap-8 text-[16px]">
+            <nav class="hidden md:flex items-center gap-8 text-[16px]">
                 <a class="text-[#6D6D6D] font-medium" href="./index.html">About app</a>
                 <a class="text-[#6D6D6D] hover:text-black" href="./features.html">Features</a>
                 <a class="text-[#6D6D6D] hover:text-black" href="./contact.html">Contact us</a>
             </nav>
             <a href="#download"
-                class="ml-6 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
+                class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
+                Download
+            </a>
+            <button id="menu-btn" class="md:hidden text-2xl text-[#01B93B]">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col gap-4 mt-4 px-4 pb-4">
+            <a class="text-[#6D6D6D] font-medium" href="./index.html">About app</a>
+            <a class="text-[#6D6D6D] hover:text-black" href="./features.html">Features</a>
+            <a class="text-[#6D6D6D] hover:text-black" href="./contact.html">Contact us</a>
+            <a href="#download"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
                 Download
             </a>
         </div>
     </header>
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function closeMenu() {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuIcon.classList.remove('fa-xmark');
+            menuIcon.classList.add('fa-bars');
+        }
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('hidden') === false;
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            menuIcon.classList.toggle('fa-bars', !isOpen);
+            menuIcon.classList.toggle('fa-xmark', isOpen);
+        });
+
+        // md və yuxarıda avtomatik bağla (resize zamanı)
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) closeMenu();
+        });
+    </script>
 
     <!-- HERO -->
     <section class="relative overflow-hidden">
@@ -133,7 +171,7 @@
                 </ul>
                 <a href="index.html#download"
                     class="inline-flex mt-6 px-5 py-3 rounded-full bg-[#01B93B] text-white hover:bg-[#019C32]">
-                    Try StoryNest stories →
+                    Try StoryNestly ly stories →
                 </a>
             </div>
         </section>
@@ -198,33 +236,33 @@
                     <img src="./src/image/2.jpg"
                         class="h-36 w-full object-cover transition-transform duration-500 group-hover:scale-105" alt="">
                     <div class="p-4">
-                        <h4 class="font-semibold">Why StoryNest?</h4>
+                        <h4 class="font-semibold">Why StoryNestly ?</h4>
                         <p class="text-sm text-[#6D6D6D] mt-1">AI-assisted tales for families.</p>
                     </div>
                 </a>
             </div>
         </section>
     </main>
-
-    <!-- mini footer -->
+    <!-- FOOTER -->
     <footer class="bg-slate-900 text-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
             <div class="flex flex-col md:flex-row justify-between gap-8">
-                <div class="flex flex-col w-[272px] gap-4 max-w-sm">
+                <div class="flex items-start gap-4 md:flex-col md:w-[272px] md:gap-4 md:max-w-sm">
                     <img src="./src/image/Logo (1).png" class="w-[64px] h-[64px] object-cover" alt="logo" />
                     <p class="text-[16px] text-[#6D6D6D] leading-relaxed">
                         Magical AI-powered fairy tales and learning adventures that inspire
                         young minds and support parents in their journey.
                     </p>
                 </div>
-                <div class="flex flex-col items-start md:items-end gap-6">
-                    <nav class="flex flex-wrap gap-6 text-white text-[20px]">
+                <div class="flex flex-col items-center md:items-end gap-6 w-full md:w-auto">
+                    <nav class="grid grid-cols-2 gap-x-8 gap-y-2 text-white text-[20px]
+                    md:flex md:flex-wrap md:gap-6">
                         <a class="hover:text-white" href="#about">About us</a>
-                        <a class="hover:text-white " href="#contact">Contact us</a>
+                        <a class="hover:text-white" href="#contact">Contact us</a>
                         <a class="hover:text-white" href="#">Privacy Policy</a>
-                        <a class="hover:text-white " href="#">Terms & Conditions</a>
+                        <a class="hover:text-white" href="#">Terms &amp; Conditions</a>
                     </nav>
-                    <div class="flex gap-3">
+                    <div class="flex gap-3 justify-center md:justify-end w-full md:w-auto">
                         <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
                             href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                         <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
@@ -237,7 +275,7 @@
             <div
                 class="mt-8 flex flex-col sm:flex-row gap-3 items-center justify-between text-[15px] text-[#6D6D6D] border-t border-slate-700 pt-6">
                 <span>loremipsum@gmail.com</span>
-                <span>© 2025 StoryNest. All rights reserved.</span>
+                <span>© 2025 StoryNestly . All rights reserved.</span>
             </div>
         </div>
     </footer>

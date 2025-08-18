@@ -4,9 +4,12 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Contact Us — StoryNest</title>
+    <title>Contact Us — StoryNestly </title>
     <link rel="stylesheet" href="./dist/output.css" />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
         html {
             scroll-behavior: smooth
@@ -16,81 +19,121 @@
 
 <body class="font-[Nunito,sans-serif] text-slate-800">
     <!-- NAVBAR -->
-    <header class="sticky top-0 z-40 backdrop-blur border-b px-8 py-4 border-slate-200">
-        <div class="max-w-7xl mx-auto flex items-center gap-6 sm:px-6 h-16">
+    <header class="sticky top-0 z-40 bg-white border-b px-4 sm:px-8 py-4 border-slate-200">
+        <div class="max-w-7xl mx-auto flex items-center justify-between h-16">
             <a href="#" class="flex items-center gap-3">
-                <img src="./src/image/Logo (1).png" class="w-[64px] h-[64px] rounded-full object-cover"
-                    alt="StoryNest logo" />
+                <img src="./src/image/Logo (1).png"
+                    class="w-[48px] h-[48px] sm:w-[64px] sm:h-[64px] rounded-full object-cover"
+                    alt="StoryNestly logo" />
             </a>
-            <nav class="flex ml-auto items-center gap-8 text-[16px]">
+            <nav class="hidden md:flex items-center gap-8 text-[16px]">
                 <a class="text-[#6D6D6D] font-medium" href="./index.html">About app</a>
                 <a class="text-[#6D6D6D] hover:text-black" href="./features.html">Features</a>
                 <a class="text-[#6D6D6D] hover:text-black" href="./contact.html">Contact us</a>
             </nav>
             <a href="#download"
-                class="ml-6 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
+                class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
+                Download
+            </a>
+            <button id="menu-btn" class="md:hidden text-2xl text-[#01B93B]">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col gap-4 mt-4 px-4 pb-4">
+            <a class="text-[#6D6D6D] font-medium" href="./index.html">About app</a>
+            <a class="text-[#6D6D6D] hover:text-black" href="./features.html">Features</a>
+            <a class="text-[#6D6D6D] hover:text-black" href="./contact.html">Contact us</a>
+            <a href="#download"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
                 Download
             </a>
         </div>
     </header>
+    <script>
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
 
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+    </script>
 
-    <!-- HERO -->
-    <section class="relative bg-gradient-to-r from-[#] ">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center">
-            <h1 class="text-4xl sm:text-6xl font-extrabold">Contact Us</h1>
-            <p class="mt-4 text-lg sm:text-xl max-w-2xl mx-auto">
-                Have questions, feedback, or partnership ideas? Get in touch with our team and we’ll respond as soon as
-                possible.
-            </p>
-        </div>
-    </section>
+    <!-- CONTACT -->
+    <section id="contact" class="py-10 md:py-20 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-start">
+            <div>
+                <h2 class="text-[64px] font-bold">Contact us</h2>
+                <p class="mt-3 text-[#6D6D6D] text-xl max-w-xl">
+                    Contact us for questions, suggestions, or collaboration. Our team will respond as soon as possible.
+                </p>
 
-    <!-- CONTACT FORM -->
-    <section class="py-16 sm:py-24  bg-[#E8FFEF]">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="bg-white rounded-2xl shadow-xl p-8 sm:p-12">
-                <h2 class="text-2xl font-bold text-slate-800">Send us a message</h2>
-                <p class="mt-2 text-[#6D6D6D]">Fill out the form and we’ll get back to you shortly.</p>
-
-                <form action="#" method="POST" class="mt-8 grid gap-6">
-                    <div>
-                        <label for="name" class="block text-sm font-medium text-slate-700">Your Name</label>
-                        <input type="text" id="name" name="name" required
-                            class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-3 focus:ring-[#01B93B] focus:border-[#01B93B]">
+                <div class="mt-8 space-y-4 text-[16px]">
+                    <div class="flex items-start gap-3">
+                        <span class="mt-1 w-9 h-9 rounded-full bg-[#E8FFEF] flex items-center justify-center">✉️</span>
+                        <div>
+                            <p class="font-semibold">Email</p>
+                            <a href="mailto:loremipsum@gmail.com" class="text-[#01B93B] hover:underline">
+                                loremipsum@gmail.com
+                            </a>
+                        </div>
                     </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-slate-700">Email Address</label>
-                        <input type="email" id="email" name="email" required
-                            class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-3 focus:ring-[#01B93B] focus:border-[#01B93B]">
+                    <div class="flex items-start gap-3">
+                        <span class="mt-1 w-9 h-9 rounded-full bg-[#E8FFEF] flex items-center justify-center">📍</span>
+                        <div>
+                            <p class="font-semibold">Office</p>
+                            <p class="text-[#6D6D6D]">Baku, Azerbaijan</p>
+                        </div>
                     </div>
-                    <div>
-                        <label for="message" class="block text-sm font-medium text-slate-700">Message</label>
-                        <textarea id="message" name="message" rows="5" required
-                            class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-3 focus:ring-[#01B93B] focus:border-[#01B93B]"></textarea>
+                    <div class="flex items-start gap-3">
+                        <span class="mt-1 w-9 h-9 rounded-full bg-[#E8FFEF] flex items-center justify-center">🕒</span>
+                        <div>
+                            <p class="font-semibold">Working hours</p>
+                            <p class="text-[#6D6D6D]">Mon–Fri, 10:00–18:00</p>
+                        </div>
                     </div>
+                    <div class="mt-6 flex gap-3">
+                        <a class="w-10 h-10 rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+                            href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a class="w-10 h-10 rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+                            href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a class="w-10 h-10 rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+                            href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8">
+                <h3 class="text-2xl font-semibold">Send a message</h3>
+                <p class="mt-2 text-[#6D6D6D]">Fill out the form and we’ll get back to you.</p>
+
+                <form class="mt-6 space-y-5" method="POST" action="mailto:loremipsum@gmail.com" enctype="text/plain">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Your name</label>
+                        <input required type="text" name="name"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:ring-2 focus:ring-[#01B93B] focus:border-[#01B93B]"
+                            placeholder="Aytac" />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Email address</label>
+                        <input required type="email" name="email"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:ring-2 focus:ring-[#01B93B] focus:border-[#01B93B]"
+                            placeholder="you@email.com" />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Message</label>
+                        <textarea required name="message" rows="5"
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:ring-2 focus:ring-[#01B93B] focus:border-[#01B93B]"
+                            placeholder="Write your message..."></textarea>
+                    </div>
+
                     <button type="submit"
-                        class="inline-flex justify-center px-6 py-3 rounded-full bg-[#01B93B] text-white font-semibold hover:bg-[#019C32] transition">
-                        Send Message
+                        class="w-full rounded-full bg-[#01B93B] hover:bg-[#019C32] text-white font-semibold px-5 py-3">
+                        Send message
                     </button>
                 </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT INFO -->
-    <section class="py-10 ">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-            <h3 class="text-xl font-semibold">Other ways to reach us</h3>
-            <p class="mt-3 text-[#6D6D6D]">You can also email us directly at <a href="mailto:loremipsum@gmail.com"
-                    class="text-[#01B93B] hover:underline">loremipsum@gmail.com</a></p>
-            <div class="mt-6 flex justify-center gap-4">
-                <a class="w-10 h-10 rounded-full bg-[#01B93B] flex items-center justify-center text-white hover:bg-[#019C32]"
-                    href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a class="w-10 h-10 rounded-full bg-[#01B93B] flex items-center justify-center text-white hover:bg-[#019C32]"
-                    href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-                <a class="w-10 h-10 rounded-full bg-[#01B93B] flex items-center justify-center text-white hover:bg-[#019C32]"
-                    href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
             </div>
         </div>
     </section>
@@ -99,21 +142,22 @@
     <footer class="bg-slate-900 text-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
             <div class="flex flex-col md:flex-row justify-between gap-8">
-                <div class="flex flex-col w-[272px] gap-4 max-w-sm">
+                <div class="flex items-start gap-4 md:flex-col md:w-[272px] md:gap-4 md:max-w-sm">
                     <img src="./src/image/Logo (1).png" class="w-[64px] h-[64px] object-cover" alt="logo" />
                     <p class="text-[16px] text-[#6D6D6D] leading-relaxed">
                         Magical AI-powered fairy tales and learning adventures that inspire
                         young minds and support parents in their journey.
                     </p>
                 </div>
-                <div class="flex flex-col items-start md:items-end gap-6">
-                    <nav class="flex flex-wrap gap-6 text-white text-[20px]">
+                <div class="flex flex-col items-center md:items-end gap-6 w-full md:w-auto">
+                    <nav class="grid grid-cols-2 gap-x-8 gap-y-2 text-white text-[20px]
+                    md:flex md:flex-wrap md:gap-6">
                         <a class="hover:text-white" href="#about">About us</a>
-                        <a class="hover:text-white " href="#contact">Contact us</a>
+                        <a class="hover:text-white" href="#contact">Contact us</a>
                         <a class="hover:text-white" href="#">Privacy Policy</a>
-                        <a class="hover:text-white " href="#">Terms & Conditions</a>
+                        <a class="hover:text-white" href="#">Terms &amp; Conditions</a>
                     </nav>
-                    <div class="flex gap-3">
+                    <div class="flex gap-3 justify-center md:justify-end w-full md:w-auto">
                         <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
                             href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                         <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
@@ -123,12 +167,10 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Bottom -->
             <div
                 class="mt-8 flex flex-col sm:flex-row gap-3 items-center justify-between text-[15px] text-[#6D6D6D] border-t border-slate-700 pt-6">
                 <span>loremipsum@gmail.com</span>
-                <span>© 2025 StoryNest. All rights reserved.</span>
+                <span>© 2025 StoryNestly . All rights reserved.</span>
             </div>
         </div>
     </footer>

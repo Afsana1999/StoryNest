@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>StoryNest – Magical AI Fairy Tales</title>
+  <title>StoryNestly</title>
   <link rel="stylesheet" href="./dist/output.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
     integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
@@ -17,24 +17,46 @@
   </style>
 </head>
 
-<body class="font-[Nunito,sans-serif]">
+<body class="font-[Nunito,sans-serif] overflow-x-hidden">
+
   <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 backdrop-blur border-b px-8 py-4 border-slate-200">
-    <div class="max-w-7xl mx-auto flex items-center gap-6 sm:px-6 h-16">
+  <header class="sticky top-0 z-40 bg-white border-b px-4 sm:px-8 py-4 border-slate-200">
+    <div class="max-w-7xl mx-auto flex items-center justify-between h-16">
       <a href="#" class="flex items-center gap-3">
-        <img src="./src/image/Logo (1).png" class="w-[64px] h-[64px] rounded-full object-cover" alt="StoryNest logo" />
+        <img src="./src/image/Logo (1).png" class="w-[48px] h-[48px] sm:w-[64px] sm:h-[64px] rounded-full object-cover"
+          alt="StoryNestly logo" />
       </a>
-      <nav class="flex ml-auto items-center gap-8 text-[16px]">
+      <nav class="hidden md:flex items-center gap-8 text-[16px]">
         <a class="text-[#6D6D6D] font-medium" href="./index.html">About app</a>
         <a class="text-[#6D6D6D] hover:text-black" href="./features.html">Features</a>
         <a class="text-[#6D6D6D] hover:text-black" href="./contact.html">Contact us</a>
       </nav>
       <a href="#download"
-        class="ml-6 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
+        class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
+        Download
+      </a>
+      <button id="menu-btn" class="md:hidden text-2xl text-[#01B93B]">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden flex flex-col gap-4 mt-4 px-4 pb-4">
+      <a class="text-[#6D6D6D] font-medium" href="./index.html">About app</a>
+      <a class="text-[#6D6D6D] hover:text-black" href="./features.html">Features</a>
+      <a class="text-[#6D6D6D] hover:text-black" href="./contact.html">Contact us</a>
+      <a href="#download"
+        class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
         Download
       </a>
     </div>
   </header>
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  </script>
 
   <!-- HERO -->
   <section class="relative">
@@ -65,7 +87,7 @@
   <section id="features" class="py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <header class="text-center max-w-3xl mx-auto">
-        <h2 class="text-[64px] font-bold">StoryNest Features</h2>
+        <h2 class="text-4xl sm:text-[64px] font-bold">StoryNestly Features</h2>
         <p class="mt-3 text-xl text-[#6D6D6D]">
           Experience classic stories like never before with our AI-powered
           animations that adapt to your child's interests and learning pace.
@@ -75,14 +97,14 @@
       <div class="mt-10 grid gap-6 sm:gap-8 grid-cols-1 md:grid-cols-3">
         <!-- Card 1 -->
         <article
-          class="group bg-white rounded-2xl shadow-xl border border-slate-100 p-5 sm:p-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+          class="group bg-white rounded-2xl s hadow-xl border border-slate-100 p-5 sm:p-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
           <div class="rounded-xl overflow-hidden">
             <img src="./src/image/2.jpg" alt="Novel Creator"
               class="w-full aspect-[4/3] object-cover transition-transform duration-300 ease-out group-hover:scale-95 group-hover:opacity-90" />
           </div>
-          <h3 class="mt-4 text-xl font-semibold">Novel Creator</h3>
+          <h3 class="mt-4 text-xl font-semibold"> AI Animated Novels</h3>
           <p class="mt-2 text-[#6D6D6D] text-xl">
-            Let your child create their own magical stories using AI-powered tools that bring their imagination to life
+            Watch beautifully animated fairy tales created with AI, just like short cartoon movies for kids
           </p>
         </article>
 
@@ -106,9 +128,10 @@
             <img src="./src/image/4.jpg" alt="Learning Games"
               class="w-full aspect-[4/3] object-cover transition-transform duration-300 ease-out group-hover:scale-95 group-hover:opacity-90" />
           </div>
-          <h3 class="mt-4 text-xl font-semibold">Novel Creator</h3>
+          <h3 class="mt-4 text-xl font-semibold"> Learning Adventures</h3>
           <p class="mt-2 text-[#6D6D6D] text-xl">
-            Let your child create their own magical stories using AI-powered tools that bring their imagination to life
+            Educational stories that teach valuable lessons about friendship, kindness, and problem-solving through
+            AI-generated narratives.
           </p>
         </article>
       </div>
@@ -119,10 +142,10 @@
   <section class="py-16 sm:py-24" style="background-color:#E8FFEF;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <header class="text-center max-w-3xl mx-auto">
-        <h2 class="text-[64px] font-bold">Parents’ Corner</h2>
+        <h2 class="text-4xl sm:text-[64px] font-bold">Parents’ Corner</h2>
         <p class="mt-3 text-[#6D6D6D] text-xl">
           Practical guidance, expert advice, and parenting insights tailored to support
-          your child’s learning journey with StoryNest.
+          your child’s learning journey with StoryNestly.
         </p>
       </header>
 
@@ -135,9 +158,10 @@
             alt="Story Routine" />
           <div class="flex-1 flex flex-col justify-between mt-4">
             <div>
-              <h3 class="text-[28px]  font-semibold">Creating a Healthy StoryTime Routine</h3>
-              <p class="mt-2 text-[#6D6D6D] text-xl">Tips for building a daily storytelling habit that strengthens bonds
-                and enhances vocabulary, focus, and imagination.</p>
+              <h3 class="text-[28px]  font-semibold">How AI Supports Your Child’s Imagination</h3>
+              <p class="mt-2 text-[#6D6D6D] text-xl">
+                Discover how StoryNestly’s AI technology encourages creativity and critical thinking through
+                personalized stories and smart learning paths.</p>
             </div>
             <div class="mt-6">
               <a href="storytime.html"
@@ -156,9 +180,10 @@
             alt="Screen Time" />
           <div class="flex-1 flex flex-col justify-between mt-4">
             <div>
-              <h3 class="text-[28px] font-semibold">Creating a Healthy StoryTime Routine</h3>
-              <p class="mt-2 text-[#6D6D6D] text-xl">Tips for building a daily storytelling habit that strengthens bonds
-                and enhances vocabulary, focus, and imagination.</p>
+              <h3 class="text-[28px] font-semibold">Creating a Healthy Storytime Routine</h3>
+              <p class="mt-2 text-[#6D6D6D] text-xl">
+                Tips for building a daily storytelling habit that strengthens bonds and enhances vocabulary, focus, and
+                imagination.</p>
             </div>
             <div class="mt-6">
               <a href="storytime.html"
@@ -172,14 +197,15 @@
         <!-- CARD -->
         <article
           class="bg-white border border-[#01B93B] rounded-2xl shadow-xl p-5 sm:p-6 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1 transition">
-          <img src="./src/image/1.jpg"
+          <img src="./src/image/3.jpg"
             class="w-full aspect-[4/3] object-cover rounded-xl hover:scale-105 transition-transform"
             alt="Encouraging Imagination" />
           <div class="flex-1 flex flex-col justify-between mt-4">
             <div>
-              <h3 class="text-[28px] font-semibold ">Creating a Healthy StoryTime Routine</h3>
-              <p class="mt-2 text-[#6D6D6D] text-xl">Tips for building a daily storytelling habit that strengthens bonds
-                and enhances vocabulary, focus, and imagination.</p>
+              <h3 class="text-[28px] font-semibold ">Navigating Screen Time with Purpose</h3>
+              <p class="mt-2 text-[#6D6D6D] text-xl">
+                Learn how to turn screen time into meaningful learning by using apps like StoryNestly that combine
+                storytelling with development goals.</p>
             </div>
             <div class="mt-6">
               <a href="storytime.html"
@@ -196,109 +222,133 @@
   <!-- QUIZZES -->
   <section class="py-20 sm:py-24">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-      <h2 class="text-[64px] font-bold">Interactive Quizzes &amp; <br> Learning Tools</h2>
+      <h2 class="text-4xl sm:text-[64px] font-bold">Interactive Quizzes &amp; <br> Learning Tools</h2>
       <p class="mt-3 text-[#6D6D6D] text-xl max-w-2xl mx-auto">Engaging educational activities that make learning fun
         while
         building essential skills for your child’s future success.</p>
 
-      <div class="my-16 grid grid-cols-2 sm:grid-cols-4 gap-8">
-        <div class="flex flex-col items-center gap-2">
-          <div class="w-20 h-20  rounded-full bg-[#E8FFEF] flex items-center justify-center">
-            <span class="text-2xl"><img src="./src/image/sd.png" alt=""></span>
+      <div class="my-16 grid grid-cols-2 sm:grid-cols-4 gap-6">
+        <!-- Card -->
+        <article
+          class="group flex flex-col items-center text-center p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition h-full">
+          <div
+            class="w-16 h-16 rounded-full bg-[#E8FFEF] ring-2 ring-[#01B93B]/20 flex items-center justify-center transition group-hover:ring-[#01B93B]/40">
+            <i class="fa-solid fa-book-open text-2xl text-[#01B93B]"></i>
           </div>
-          <p class="text-xl font-medium text-[#01B93B]">Reading Comprehension</p>
-          <p class="mt-2 text-[#6D6D6D] text-[16px]">Interactive quizzes that test understanding and improve reading
-            skills through engaging storytelling.</p>
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <div class="w-20 h-20 rounded-full bg-[#E8FFEF] flex items-center justify-center">
-            <span class="text-2xl"><img src="./src/image/sd.png" alt=""></span>
+          <div class="flex flex-col flex-1 mt-4">
+            <h3 class="text-lg font-semibold text-[#01B93B]">Reading Comprehension</h3>
+            <p class="mt-2 text-[#6D6D6D] text-[14px] flex-1">
+              Interactive quizzes that test understanding and improve reading skills through engaging storytelling.
+            </p>
           </div>
-          <p class="text-xl font-medium text-[#01B93B]">Reading Comprehension</p>
-          <p class="mt-2 text-[#6D6D6D] text-[16px]">Interactive quizzes that test understanding and improve reading
-            skills through engaging storytelling.</p>
+        </article>
 
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <div class="w-20 h-20  rounded-full bg-[#E8FFEF] flex items-center justify-center">
-            <span class="text-2xl"><img src="./src/image/sd.png" alt=""></span>
+        <!-- Card -->
+        <article
+          class="group flex flex-col items-center text-center p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition h-full">
+          <div
+            class="w-16 h-16 rounded-full bg-[#E8FFEF] ring-2 ring-[#01B93B]/20 flex items-center justify-center transition group-hover:ring-[#01B93B]/40">
+            <i class="fa-solid fa-calculator text-2xl text-[#01B93B]"></i>
           </div>
-          <p class="text-xl font-medium text-[#01B93B]">Reading Comprehension</p>
-          <p class="mt-2 text-[#6D6D6D] text-[16px]">Interactive quizzes that test understanding and improve reading
-            skills through engaging storytelling.</p>
-
-        </div>
-        <div class="flex flex-col items-center gap-2">
-          <div class="w-20 h-20  rounded-full bg-[#E8FFEF] flex items-center justify-center">
-            <span class="text-2xl"><img src="./src/image/sd.png" alt=""></span>
+          <div class="flex flex-col flex-1 mt-4">
+            <h3 class="text-lg font-semibold text-[#01B93B]">Math Adventures</h3>
+            <p class="mt-2 text-[#6D6D6D] text-[14px] flex-1">
+              Fun mathematical challenges embedded within fairy-tale contexts to make numbers exciting.
+            </p>
           </div>
-          <p class="text-xl font-medium text-[#01B93B]">Reading Comprehension</p>
-          <p class="mt-2 text-[#6D6D6D] text-[16px]">Interactive quizzes that test understanding and improve reading
-            skills through engaging storytelling.</p>
+        </article>
 
-        </div>
+        <!-- Card -->
+        <article
+          class="group flex flex-col items-center text-center p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition h-full">
+          <div
+            class="w-16 h-16 rounded-full bg-[#E8FFEF] ring-2 ring-[#01B93B]/20 flex items-center justify-center transition group-hover:ring-[#01B93B]/40">
+            <i class="fa-solid fa-palette text-2xl text-[#01B93B]"></i>
+          </div>
+          <div class="flex flex-col flex-1 mt-4">
+            <h3 class="text-lg font-semibold text-[#01B93B]">Creative Expression</h3>
+            <p class="mt-2 text-[#6D6D6D] text-[14px] flex-1">
+              Drawing and creative activities that encourage imagination and artistic development.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card -->
+        <article
+          class="group flex flex-col items-center text-center p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition h-full">
+          <div
+            class="w-16 h-16 rounded-full bg-[#E8FFEF] ring-2 ring-[#01B93B]/20 flex items-center justify-center transition group-hover:ring-[#01B93B]/40">
+            <i class="fa-solid fa-globe-americas text-2xl text-[#01B93B]"></i>
+          </div>
+          <div class="flex flex-col flex-1 mt-4">
+            <h3 class="text-lg font-semibold text-[#01B93B]">World Exploration</h3>
+            <p class="mt-2 text-[#6D6D6D] text-[14px] flex-1">
+              Geography and cultural learning through magical journeys to different lands and kingdoms.
+            </p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- CTA DOWNLOAD -->
   <section id="download" class="relative">
-    <div class="absolute inset-0 bg-gradient-to-r h-[506px] from-[#01B93B] to-[#019C32]"></div>
+    <div class="absolute inset-0 bg-gradient-to-r h-[450px] from-[#01B93B] to-[#019C32]"></div>
+
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center text-white">
-      <h2 class="text-[64px] font-extrabold">Join Our Happy Families!</h2>
+      <h2 class="text-4xl sm:text-[64px] font-extrabold">Join Our Happy Families!</h2>
       <p class="mt-3 text-white/90 max-w-2xl text-xl mx-auto">
-        Parents and kids are already enjoying magical learning adventures with StoryNest. Download now and start your
+        Parents and kids are already enjoying magical learning adventures with StoryNestly. Download now and start your
         journey today!
       </p>
 
       <div class="mt-8 flex flex-wrap items-center justify-center gap-6">
         <a href="#" class="inline-block">
-          <img alt="App Store" class="w-[310px] h-[121px] object-contain"
+          <img alt="App Store" class="w-40 sm:w-52 md:w-[310px] object-contain"
             src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" />
         </a>
         <a href="#" class="inline-block">
-          <img alt="Google Play" class="w-[310px] h-[121px] object-contain"
+          <img alt="Google Play" class="w-40 sm:w-52 md:w-[310px] object-contain"
             src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" />
         </a>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="bg-slate-900 text-slate-200">
+  <footer class="bg-slate-900  text-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-      <div class="flex flex-col md:flex-row justify-between gap-8">
-        <div class="flex flex-col w-[272px] gap-4 max-w-sm">
+      <div class="flex flex-col gap-8 md:grid md:grid-cols-4">
+        <div class="flex items-start gap-4 md:col-span-2">
           <img src="./src/image/Logo (1).png" class="w-[64px] h-[64px] object-cover" alt="logo" />
           <p class="text-[16px] text-[#6D6D6D] leading-relaxed">
             Magical AI-powered fairy tales and learning adventures that inspire
             young minds and support parents in their journey.
           </p>
         </div>
-        <div class="flex flex-col items-start md:items-end gap-6">
-          <nav class="flex flex-wrap gap-6 text-white text-[20px]">
-            <a class="hover:text-white" href="#about">About us</a>
-            <a class="hover:text-white " href="#contact">Contact us</a>
-            <a class="hover:text-white" href="#">Privacy Policy</a>
-            <a class="hover:text-white " href="#">Terms & Conditions</a>
-          </nav>
-          <div class="flex gap-3">
-            <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
-              href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
-              href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-            <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
-              href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-          </div>
+        <nav class="grid grid-cols-2 gap-x-8 gap-y-2 text-white text-[20px]
+                  md:block md:space-y-2 md:text-[16px]">
+          <a class="hover:text-white" href="#about">About us</a>
+          <a class="hover:text-white" href="#contact">Contact us</a>
+          <a class="hover:text-white" href="#">Privacy Policy</a>
+          <a class="hover:text-white" href="#">Terms &amp; Conditions</a>
+        </nav>
+        <div class="flex gap-3 justify-center md:justify-end">
+          <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+            href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+            href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+            href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
         </div>
       </div>
       <div
         class="mt-8 flex flex-col sm:flex-row gap-3 items-center justify-between text-[15px] text-[#6D6D6D] border-t border-slate-700 pt-6">
         <span>loremipsum@gmail.com</span>
-        <span>© 2025 StoryNest. All rights reserved.</span>
+        <span>© 2025 StoryNestly . All rights reserved.</span>
       </div>
     </div>
   </footer>
+
 </body>
 
 </html>
