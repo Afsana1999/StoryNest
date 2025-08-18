@@ -27,19 +27,25 @@
             }
         }
     </style>
+
 </head>
 
 <body class="font-[Nunito,sans-serif] text-slate-800">
-
-    <!-- Top mini-nav -->
-    <header class="border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2 text-slate-700 hover:text-black">
-                ← Back to home
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 backdrop-blur border-b px-8 py-4 border-slate-200">
+        <div class="max-w-7xl mx-auto flex items-center gap-6 sm:px-6 h-16">
+            <a href="#" class="flex items-center gap-3">
+                <img src="./src/image/Logo (1).png" class="w-[64px] h-[64px] rounded-full object-cover"
+                    alt="StoryNest logo" />
             </a>
-            <a href="index.html#contact"
-                class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#01B93B] text-white hover:bg-[#019C32]">
-                Contact us
+            <nav class="flex ml-auto items-center gap-8 text-[16px]">
+                <a class="text-[#6D6D6D] font-medium" href="./index.html">About app</a>
+                <a class="text-[#6D6D6D] hover:text-black" href="./features.html">Features</a>
+                <a class="text-[#6D6D6D] hover:text-black" href="./contact.html">Contact us</a>
+            </nav>
+            <a href="#download"
+                class="ml-6 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#01B93B] text-white font-medium hover:bg-[#019C32] transition">
+                Download
             </a>
         </div>
     </header>
@@ -74,19 +80,15 @@
 
     <!-- ARTICLE -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-        <!-- lead -->
         <p class="text-lg sm:text-xl text-[#6D6D6D] leading-relaxed fade-in">
             Building a daily storytelling habit strengthens bonds, enriches vocabulary, and fuels imagination. Here’s a
             simple, parent-friendly guide to make StoryTime your family’s favorite ritual.
         </p>
 
-        <!-- Key visual -->
         <figure class="mt-8 rounded-2xl overflow-hidden shadow fade-in">
             <img src="./src/image/2.jpg" alt="Reading setup"
                 class="w-full h-[280px] sm:h-[360px] object-cover transition-transform duration-500 hover:scale-95" />
         </figure>
-
-        <!-- sections -->
         <section class="mt-10 grid sm:grid-cols-2 gap-8 fade-in">
             <div class="bg-white rounded-2xl shadow p-6">
                 <h2 class="text-2xl font-semibold">1) Set a cozy routine</h2>
@@ -115,14 +117,10 @@
                 </p>
             </div>
         </section>
-
-        <!-- pull quote -->
         <blockquote class="mt-10 p-6 rounded-2xl bg-[#E8FFEF] border border-[#01B93B] text-lg leading-relaxed fade-in">
             “Ten minutes of focused StoryTime can do more for a child’s language and imagination than an hour of passive
             screen time.”
         </blockquote>
-
-        <!-- tips with image -->
         <section class="mt-10 flex flex-col md:flex-row gap-8 items-center fade-in">
             <img src="./src/image/4.jpg" alt="Parent and child reading"
                 class="w-full md:w-[48%] rounded-2xl shadow object-cover h-[260px] md:h-[300px] transition-transform duration-500 hover:scale-95" />
@@ -163,7 +161,6 @@
             </div>
         </section>
 
-        <!-- share + prev/next -->
         <div class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 fade-in">
             <div class="flex items-center gap-3">
                 <span class="text-sm text-[#6D6D6D]">Share:</span>
@@ -211,12 +208,39 @@
 
     <!-- mini footer -->
     <footer class="bg-slate-900 text-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-sm flex items-center justify-between">
-            <a href="index.html" class="text-[#6D6D6D] hover:text-white">← Back to StoryNest</a>
-            <span class="text-[#6D6D6D]">© 2025 StoryNest</span>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+            <div class="flex flex-col md:flex-row justify-between gap-8">
+                <div class="flex flex-col w-[272px] gap-4 max-w-sm">
+                    <img src="./src/image/Logo (1).png" class="w-[64px] h-[64px] object-cover" alt="logo" />
+                    <p class="text-[16px] text-[#6D6D6D] leading-relaxed">
+                        Magical AI-powered fairy tales and learning adventures that inspire
+                        young minds and support parents in their journey.
+                    </p>
+                </div>
+                <div class="flex flex-col items-start md:items-end gap-6">
+                    <nav class="flex flex-wrap gap-6 text-white text-[20px]">
+                        <a class="hover:text-white" href="#about">About us</a>
+                        <a class="hover:text-white " href="#contact">Contact us</a>
+                        <a class="hover:text-white" href="#">Privacy Policy</a>
+                        <a class="hover:text-white " href="#">Terms & Conditions</a>
+                    </nav>
+                    <div class="flex gap-3">
+                        <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+                            href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+                            href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a class="w-[48px] h-[48px] rounded-full bg-[#01B93B] hover:bg-[#019C32] flex items-center justify-center text-white"
+                            href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="mt-8 flex flex-col sm:flex-row gap-3 items-center justify-between text-[15px] text-[#6D6D6D] border-t border-slate-700 pt-6">
+                <span>loremipsum@gmail.com</span>
+                <span>© 2025 StoryNest. All rights reserved.</span>
+            </div>
         </div>
     </footer>
-
 </body>
 
 </html>
